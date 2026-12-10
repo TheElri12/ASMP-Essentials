@@ -1,42 +1,20 @@
 package de.theelri12.asmp.pdc;
 
-import de.theelri12.asmp.main.Main;
+import de.theelri12.asmp.main.ASMP;
 import org.bukkit.NamespacedKey;
 
 public class PDCKeys {
     //Player PDCKeys
-    public static final NamespacedKey HAS_CONTINUED = new NamespacedKey(Main.getPlugin(), "has_continued");
-    public static final NamespacedKey LOGOUT_WORLD = new NamespacedKey(Main.getPlugin(), "logout_world");
-    public static final NamespacedKey LOGOUT_X = new NamespacedKey(Main.getPlugin(), "logout_x");
-    public static final NamespacedKey LOGOUT_Y = new NamespacedKey(Main.getPlugin(), "logout_y");
-    public static final NamespacedKey LOGOUT_Z = new NamespacedKey(Main.getPlugin(), "logout_z");
-    public static final NamespacedKey LOGOUT_YAW = new NamespacedKey(Main.getPlugin(), "logout_yaw");
-    public static final NamespacedKey LOGOUT_PITCH = new NamespacedKey(Main.getPlugin(), "logout_pitch");
+    public static final NamespacedKey HAS_CONTINUED = new NamespacedKey(ASMP.getPlugin(), "has_continued");
+    public static final NamespacedKey LOGOUT_WORLD = new NamespacedKey(ASMP.getPlugin(), "logout_world");
+    public static final NamespacedKey LOGOUT_X = new NamespacedKey(ASMP.getPlugin(), "logout_x");
+    public static final NamespacedKey LOGOUT_Y = new NamespacedKey(ASMP.getPlugin(), "logout_y");
+    public static final NamespacedKey LOGOUT_Z = new NamespacedKey(ASMP.getPlugin(), "logout_z");
+    public static final NamespacedKey LOGOUT_YAW = new NamespacedKey(ASMP.getPlugin(), "logout_yaw");
+    public static final NamespacedKey LOGOUT_PITCH = new NamespacedKey(ASMP.getPlugin(), "logout_pitch");
 
-    public static final NamespacedKey IS_IN_PRISON = new NamespacedKey(Main.getPlugin(), "is_in_prison");
+    public static final NamespacedKey IS_IN_PRISON = new NamespacedKey(ASMP.getPlugin(), "is_in_prison");
 
-    public static final NamespacedKey WEAPON_PASS_LEVEL = new NamespacedKey(Main.getPlugin(), "weapon_pass_level");
-    public static final NamespacedKey WEAPON_PASS_CLAIMED_TIERS = new NamespacedKey(Main.getPlugin(), "weapon_pass_claimed_tiers");
-
-    public static final NamespacedKey SHARD_PASS_LEVEL = new NamespacedKey(Main.getPlugin(), "shard_pass_level");
-    public static final NamespacedKey SHARD_PASS_CLAIMED_TIERS = new NamespacedKey(Main.getPlugin(), "shard_pass_claimed_tiers");
-
-    public static final NamespacedKey TOOL_PASS_LEVEL = new NamespacedKey(Main.getPlugin(), "tool_pass_level");
-    public static final NamespacedKey TOOL_PASS_CLAIMED_TIERS = new NamespacedKey(Main.getPlugin(), "tool_pass_claimed_tiers");
-
-    public static final NamespacedKey BOW_PASS_LEVEL = new NamespacedKey(Main.getPlugin(), "bow_pass_level");
-    public static final NamespacedKey BOW_PASS_CLAIMED_TIERS = new NamespacedKey(Main.getPlugin(), "bow_pass_claimed_tiers");
-
-    public static final NamespacedKey GEM_PASS_LEVEL = new NamespacedKey(Main.getPlugin(), "gem_pass_level");
-    public static final NamespacedKey GEM_PASS_CLAIMED_TIERS = new NamespacedKey(Main.getPlugin(), "gem_pass_claimed_tiers");
-
-    public static final NamespacedKey BLOCK_PASS_LEVEL = new NamespacedKey(Main.getPlugin(), "block_pass_level");
-    public static final NamespacedKey BLOCK_PASS_CLAIMED_TIERS = new NamespacedKey(Main.getPlugin(), "block_pass_claimed_tiers");
-
-    public static final NamespacedKey UNLOCKED_SKINS = new NamespacedKey(Main.getPlugin(), "unlocked_skins");
-    public static final NamespacedKey CLAIMABLE_SKIN = new NamespacedKey(Main.getPlugin(), "claimable_skin");
-
-    //Item PDCKeys
-    public static final NamespacedKey ITEM_COST = new NamespacedKey(Main.getPlugin(), "item_skin_id");
+    public static final NamespacedKey CLAN_INVITE = new NamespacedKey(ASMP.getPlugin(), "clan_invite");
 
 }

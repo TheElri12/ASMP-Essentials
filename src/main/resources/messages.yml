@@ -1,0 +1,27 @@
+messages:
+  createClan:
+    success:
+      firstPart: "Du hast den Clan "
+      #then the Clan Name will be shown
+      secondPart: " erfolgreich erstellt! Lade andere Spieler mit <gold>/clan invite [spieler]</gold> in deinen Clan ein."
+    error:
+      invalidName: "Der Name deines Clans ist ungültig, bitte wähle einen anderen!"
+      invalidColors: "Die Farben deines Clans sind ungültig. Bitte wähle Farben die gültig sind!"
+      toLongName: "Der Name deines Clans darf nicht länger als 20 Zeichen sein!"
+      creationFailed: "Beim Erstellen deines Clans ist ein Fehler aufgetreten! Bitte versuche es Später erneut oder erstelle <blue><b><click:open_url:'https://discord.com/channels/1361996901448159325/1361996903209767062'><hover:show_text:'Clicke um zum Ticket erstellen zu gelangen'>ein Ticket im Discord</hover></click></b></blue>."
+      clanAlreadyExists: "Der Name deines Clans ist bereits vergeben, bitte wähle einen anderen!"
+      playerIsAlreadyInAClan: "Du musst deinen aktuellen Clan verlassen bevor du einen neuen erstellen kannst!"
+      playerIsNotInAFraction: "Du musst in einer Fraktion sein um einen Clan zu erstellen!"
+  deleteClan:
+    success:
+      clanMember:
+        firstPart: "Der Clan "
+        #then the Clan Name will be shown
+        secondPart: " in dem du drin warst wurde gelöscht."
+      sender:
+        firstPart: "Du hast den Clan "
+        #then the Clan Name will be shown
+        secondPart: " erfolgreich gelöscht."
+    error:
+      playerIsNotInAClan: "Du bist in keinem Clan."
+      playerIsNotAdmin: "Du bist nicht der Admin dieses Clans!"

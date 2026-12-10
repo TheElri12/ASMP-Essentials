@@ -10,7 +10,7 @@ java {
 }
 
 group = "de.theelri12"
-version = "1.0.0"
+version = "1.1.0"
 
 repositories {
     mavenCentral()
@@ -34,6 +34,7 @@ dependencies {
     compileOnly("com.github.MilkBowl:VaultAPI:1.7") {
         isTransitive = false
     }
+    compileOnly("org.xerial:sqlite-jdbc:3.50.3.0")
 }
 
 tasks.test {

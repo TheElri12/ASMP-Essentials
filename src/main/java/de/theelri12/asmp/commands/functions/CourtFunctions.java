@@ -2,7 +2,8 @@ package de.theelri12.asmp.commands.functions;
 
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import de.theelri12.asmp.main.Main;
+import de.theelri12.asmp.main.ASMP;
+import de.theelri12.asmp.main.ConfigManager;
 import de.theelri12.asmp.pdc.PDCKeys;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSelectorArgumentResolver;
@@ -24,7 +25,7 @@ import java.util.Base64;
 public class CourtFunctions {
 
     public static int sendPlayerToPrison(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
-        PlayerSelectorArgumentResolver resolver = ctx.getArgument("player", PlayerSelectorArgumentResolver.class);
+        PlayerSelectorArgumentResolver resolver = ctx.getArgument("target", PlayerSelectorArgumentResolver.class);
         Player target = resolver.resolve(ctx.getSource()).getFirst();
         Player player = ((Player) ctx.getSource().getSender());
         PersistentDataContainer targetPDC = target.getPersistentDataContainer();
@@ -32,10 +33,10 @@ public class CourtFunctions {
         if (!targetPDC.getOrDefault(PDCKeys.IS_IN_PRISON, PersistentDataType.BOOLEAN, false)) {
             LuckPerms lp = LuckPermsProvider.get();
             Inventory targetInventory = target.getInventory();
-            YamlConfiguration cfg = Main.getConfigManager().get();
+            YamlConfiguration cfg = ASMP.getConfigManager().get(ConfigManager.PRISON_INVS_CONFIG);
 
             target.setOp(false);
-            target.teleport(Main.getLocation("prison"));
+            target.teleport(ASMP.getLocation("prison"));
             target.setGameMode(GameMode.SURVIVAL);
 
             lp.getUserManager().modifyUser(target.getUniqueId(), (User user) -> {
@@ -44,21 +45,21 @@ public class CourtFunctions {
 
             byte[] bytes = ItemStack.serializeItemsAsBytes(targetInventory.getContents());
             cfg.set("players." + target.getUniqueId(), Base64.getEncoder().encodeToString(bytes));
-            Main.getConfigManager().save();
+            ASMP.getConfigManager().save(ConfigManager.PRISON_INVS_CONFIG);
             targetInventory.clear();
             targetPDC.set(PDCKeys.IS_IN_PRISON, PersistentDataType.BOOLEAN, true);
 
-            player.sendMessage(MiniMessage.miniMessage().deserialize(Main.getPrefix() + "Du hast " + target.getName() + " <green>erfolgreich ins Gefängnis gesendet."));
+            player.sendMessage(MiniMessage.miniMessage().deserialize(ASMP.getPrefix() + "Du hast " + target.getName() + " <green>erfolgreich ins Gefängnis gesendet."));
             return 1;
         } else {
-            player.sendMessage(MiniMessage.miniMessage().deserialize(Main.getPrefix() + "<red>" + target.getName() + "<red> ist bereits im gefängnis."));
+            player.sendMessage(MiniMessage.miniMessage().deserialize(ASMP.getPrefix() + "<red>" + target.getName() + "<red> ist bereits im gefängnis."));
             return 0;
         }
 
     }
 
     public static int removePlayerFromPrison(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
-        PlayerSelectorArgumentResolver resolver = ctx.getArgument("player", PlayerSelectorArgumentResolver.class);
+        PlayerSelectorArgumentResolver resolver = ctx.getArgument("target", PlayerSelectorArgumentResolver.class);
         Player target = resolver.resolve(ctx.getSource()).getFirst();
         Player player = ((Player) ctx.getSource().getSender());
         PersistentDataContainer targetPDC = target.getPersistentDataContainer();
@@ -66,13 +67,13 @@ public class CourtFunctions {
         if (targetPDC.getOrDefault(PDCKeys.IS_IN_PRISON, PersistentDataType.BOOLEAN, false)) {
             LuckPerms lp = LuckPermsProvider.get();
             Inventory inv = target.getInventory();
-            YamlConfiguration cfg = Main.getConfigManager().get();
+            YamlConfiguration cfg = ASMP.getConfigManager().get(ConfigManager.PRISON_INVS_CONFIG);
 
             lp.getUserManager().modifyUser(target.getUniqueId(), (User user) -> {
                 user.data().remove(InheritanceNode.builder("gefangener").build());
             });
             target.setGameMode(GameMode.SURVIVAL);
-            target.teleport(Main.getLocation("spawn"));
+            target.teleport(ASMP.getLocation("spawn"));
 
             String b64 = cfg.getString("players." + target.getUniqueId());
             if (b64 != null) {
@@ -81,11 +82,11 @@ public class CourtFunctions {
             }
             targetPDC.set(PDCKeys.IS_IN_PRISON, PersistentDataType.BOOLEAN, false);
 
-            player.sendMessage(MiniMessage.miniMessage().deserialize(Main.getPrefix() + "Du hast " + target.getName() + "<green> erfolgreich aus dem Gefängnis entfernt."));
+            player.sendMessage(MiniMessage.miniMessage().deserialize(ASMP.getPrefix() + "Du hast " + target.getName() + "<green> erfolgreich aus dem Gefängnis entfernt."));
 
             return 1;
         } else {
-            player.sendMessage(MiniMessage.miniMessage().deserialize(Main.getPrefix() + "<red>" + target.getName() + "<red> ist nicht im Gefängnis."));
+            player.sendMessage(MiniMessage.miniMessage().deserialize(ASMP.getPrefix() + "<red>" + target.getName() + "<red> ist nicht im Gefängnis."));
             return 0;
         }
     }

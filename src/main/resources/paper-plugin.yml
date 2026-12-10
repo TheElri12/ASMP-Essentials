@@ -1,8 +1,8 @@
 name: ASMP-Essentials
-version: 1.0.0
+version: 1.1.0
 author: TheElri12
 website: https://theelri12.de/
-main: de.theelri12.asmp.main.Main
+main: de.theelri12.asmp.main.ASMP
 api-version: '26.3'
 
 dependencies:
@@ -58,16 +58,37 @@ permissions:
    asmp.cmd.court.prison.remove:
       description: ""
       default: false
-   asmp.cmd.court.anklagen:
+   asmp.cmd.court.accuse:
       description: ""
       default: false
    asmp.cmd.court.set-item-model:
       description: ""
       default: false
-   asmp.cmd.court.fake-join:
+   asmp.cmd.fake-join:
       description: ""
       default: false
-   asmp.cmd.court.fake-leave:
+   asmp.cmd.fake-leave:
+      description: ""
+      default: false
+   asmp.cmd.asmp.skin.give:
+      description: ""
+      default: false
+   asmp.cmd.asmp.skin.remove:
+      description: ""
+      default: false
+   asmp.cmd.skin.apply:
+      description: ""
+      default: true
+   asmp.cmd.skin.claim:
+      description: ""
+      default: true
+   asmp.cmd.skin.reset:
+      description: ""
+      default: true
+   asmp.cmd.clan:
+      description: ""
+      default: true
+   asmp.cmd.edit-player:
       description: ""
       default: false
 
