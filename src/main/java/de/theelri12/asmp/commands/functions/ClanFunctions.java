@@ -25,7 +25,7 @@ public class ClanFunctions {
     public static int createClan(CommandContext<CommandSourceStack> ctx) { //creates a new clan and adds the executer/player to the clan as the clan admin
         Player player = ((Player) ctx.getSource().getSender()); //set player to the sender
         UUID playerUUID = player.getUniqueId();
-        Database database = ASMP.getDatabase(ASMP.getPlugin()); //get the ASMP Database
+        Database database = ASMP.getDatabase(); //get the ASMP Database
 
         if (database.getPlayerFraction(playerUUID) != null) { //check if the player is in a fraction
             if (database.getPlayerClan(playerUUID) == null) { //check if the player is already in a clan
@@ -105,7 +105,7 @@ public class ClanFunctions {
     public static int deleteClan(CommandContext<CommandSourceStack> ctx) { //deletes a clan if the sender is the clan admin
         Player player = (Player) ctx.getSource().getSender();
         UUID playerUUID = player.getUniqueId();
-        Database database = ASMP.getDatabase(ASMP.getPlugin());
+        Database database = ASMP.getDatabase();
         UUID clanID = database.getPlayerClan(playerUUID);
 
         if (clanID == null) {
@@ -139,7 +139,7 @@ public class ClanFunctions {
     public static int removePlayer(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         Player player = (Player) ctx.getSource().getSender();
         UUID playerUUID = player.getUniqueId();
-        Database database = ASMP.getDatabase(ASMP.getPlugin());
+        Database database = ASMP.getDatabase();
         UUID clanID = database.getPlayerClan(playerUUID);
         Player target = ctx.getArgument("target", PlayerSelectorArgumentResolver.class).resolve(ctx.getSource()).getFirst(); //resolve the target argument to the target
         UUID targetUUID = target.getUniqueId();
@@ -175,7 +175,7 @@ public class ClanFunctions {
     public static int invitePlayer(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException { //invite a player to a Clan
         Player player = ((Player) ctx.getSource().getSender()); //set player to the sender
         UUID playerUUID = player.getUniqueId();
-        Database database = ASMP.getDatabase(ASMP.getPlugin()); //get the ASMP Database
+        Database database = ASMP.getDatabase(); //get the ASMP Database
 
         if (database.getPlayerClan(playerUUID) != null) { //check if the player is in a clan
             UUID clanID = database.getPlayerClan(playerUUID); //set clanID to the players Clan
@@ -222,7 +222,7 @@ public class ClanFunctions {
     public static int renameClan(CommandContext<CommandSourceStack> ctx) {
         Player player = ((Player) ctx.getSource().getSender()); //set player to the sender
         UUID playerUUID = player.getUniqueId(); //get the players uuid
-        Database database = ASMP.getDatabase(ASMP.getPlugin()); //get the ASMP Database
+        Database database = ASMP.getDatabase(); //get the ASMP Database
 
         if (database.getPlayerClan(playerUUID) != null) { //check if the player is in a clan
             UUID clanID = database.getPlayerClan(playerUUID);
@@ -296,7 +296,7 @@ public class ClanFunctions {
         Player player = ((Player) ctx.getSource().getSender());
         UUID playerUUID = player.getUniqueId();
         PersistentDataContainer playerPDC = player.getPersistentDataContainer();
-        Database database = ASMP.getDatabase(ASMP.getPlugin());
+        Database database = ASMP.getDatabase();
 
         if (playerPDC.has(PDCKeys.CLAN_INVITE)) {
             UUID clanID = UUID.fromString(Objects.requireNonNull(playerPDC.get(PDCKeys.CLAN_INVITE, PersistentDataType.STRING)));
@@ -347,7 +347,7 @@ public class ClanFunctions {
     public static int leaveClan(CommandContext<CommandSourceStack> ctx) {
         Player player = (Player) ctx.getSource().getSender();
         UUID playerUUID = player.getUniqueId();
-        Database database = ASMP.getDatabase(ASMP.getPlugin());
+        Database database = ASMP.getDatabase();
         UUID clanID = database.getPlayerClan(playerUUID);
 
         if (clanID == null) {

@@ -50,6 +50,12 @@ public class ASMPCommand {
                                         .executes(ASMPCommand::removePlayerFromFraction)
                                 )
                         )
+                        .then(Commands.literal("send-fraction-dialog")
+                                .requires(ctx -> ctx.getSender() instanceof Player && ctx.getSender().hasPermission("asmp.cmd.fraction.send-dialog"))
+                                .then(Commands.argument("target", ArgumentTypes.player())
+                                        .executes(ASMPCommand::sendFractionDialog)
+                                )
+                        )
                 )
                 .then(Commands.literal("court")
                         .requires(ctx -> ctx.getSender().hasPermission("asmp.cmd.court"))
@@ -127,4 +133,13 @@ public class ASMPCommand {
         return 1;
     }
 
+    private static int sendFractionDialog(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        Player target = ctx.getArgument("target", PlayerSelectorArgumentResolver.class).resolve(ctx.getSource()).getFirst();
+        Player sender = ((Player) ctx.getSource().getSender());
+
+        FractionFunctions.sendFractionDialog(target);
+
+        sender.sendMessage(MiniMessage.miniMessage().deserialize(ASMP.getPrefix() + "Du hast den Fraktions Dialog erfolgreich an " + target.getName() + " gesendet."));
+        return 1;
+    }
 }

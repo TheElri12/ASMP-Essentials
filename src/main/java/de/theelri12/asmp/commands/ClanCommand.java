@@ -3,7 +3,10 @@ package de.theelri12.asmp.commands;
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
+import de.theelri12.asmp.commands.argument_types.ASMPArgumentTypes;
 import de.theelri12.asmp.commands.functions.ClanFunctions;
+import de.theelri12.asmp.main.ASMP;
+import de.theelri12.asmp.main.Database;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
@@ -11,6 +14,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
 
 public class ClanCommand {
 
@@ -31,10 +36,13 @@ public class ClanCommand {
                 )
                 .then(Commands.literal("remove")
                         .then(Commands.argument("target", ArgumentTypes.player())
-                                .suggests((ctx, builder) -> {
-                                    Bukkit.getOnlinePlayers().stream()
+                                .suggests( (ctx, builder) -> {
+                                    Database database = ASMP.getDatabase();
+
+                                    database.getClanMembers(database.getPlayerClan(((Player) ctx.getSource().getSender()).getUniqueId()))
+                                            .stream()
+                                            .map(Bukkit::getPlayer).filter(Objects::nonNull)
                                             .map(Player::getName)
-                                            .filter(name -> name.toLowerCase().startsWith(builder.getRemainingLowerCase()))
                                             .forEach(builder::suggest);
                                     return builder.buildFuture();
                                 })
@@ -44,7 +52,7 @@ public class ClanCommand {
                 .then(Commands.literal("create")
                         .then(Commands.argument("first-color", StringArgumentType.string())
                                 .suggests( (ctx, builder) -> {
-                                    List<String> colors = List.of(
+                                    List.of(
                                             "black",
                                             "dark_gray",
                                             "gray",
@@ -61,16 +69,13 @@ public class ClanCommand {
                                             "dark_blue",
                                             "light_purple",
                                             "dark_purple",
-                                            "#11FF00"
-                                    );
-                                    for (String currentColor : colors) {
-                                        builder.suggest(currentColor);
-                                    }
+                                            "'#11FF00'"
+                                    ).forEach(builder::suggest);
                                     return builder.buildFuture();
                                 })
                                 .then(Commands.argument("second-color", StringArgumentType.string())
                                         .suggests( (ctx, builder) -> {
-                                            List<String> colors = List.of(
+                                            List.of(
                                                     "black",
                                                     "dark_gray",
                                                     "gray",
@@ -88,10 +93,7 @@ public class ClanCommand {
                                                     "light_purple",
                                                     "dark_purple",
                                                     "'#11FF00'"
-                                            );
-                                            for (String currentColor : colors) {
-                                                builder.suggest(currentColor);
-                                            }
+                                            ).forEach(builder::suggest);
                                             return builder.buildFuture();
                                         })
                                         .then(Commands.argument("clan-name", StringArgumentType.greedyString())

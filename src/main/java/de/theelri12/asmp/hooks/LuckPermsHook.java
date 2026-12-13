@@ -9,15 +9,13 @@ import net.luckperms.api.node.NodeType;
 import net.luckperms.api.node.types.InheritanceNode;
 import net.luckperms.api.node.types.SuffixNode;
 import net.luckperms.api.node.types.WeightNode;
-
-import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 public class LuckPermsHook {
 
     private static final LuckPerms LP = LuckPermsProvider.get(); //get LuckPermsProvider
-    private static final Database DATABASE = ASMP.getDatabase(ASMP.getPlugin()); //get the Database
+    private static final Database DATABASE = ASMP.getDatabase(); //get the Database
 
     public static CompletableFuture<Void> addParentGroup(UUID uuid, String groupName) {
         return LP.getUserManager().modifyUser(uuid, user -> user.data().add(InheritanceNode.builder(groupName).build()));

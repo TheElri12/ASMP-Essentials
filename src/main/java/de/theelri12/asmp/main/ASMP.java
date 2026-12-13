@@ -2,8 +2,10 @@ package de.theelri12.asmp.main;
 
 import de.theelri12.asmp.commands.*;
 import de.theelri12.asmp.hooks.VaultHook;
+import de.theelri12.asmp.listener.DeathListener;
 import de.theelri12.asmp.listener.JoinListener;
 import de.theelri12.asmp.listener.LeaveListener;
+import de.theelri12.asmp.listener.TotemPopListener;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import net.kyori.adventure.text.Component;
@@ -56,6 +58,8 @@ public class ASMP extends JavaPlugin {
         PluginManager pluginManager = Bukkit.getPluginManager();
         pluginManager.registerEvents(new LeaveListener(), this);
         pluginManager.registerEvents(new JoinListener(), this);
+        pluginManager.registerEvents(new DeathListener(), this);
+        pluginManager.registerEvents(new TotemPopListener(), this);
 
 
         //Commands
@@ -98,7 +102,7 @@ public class ASMP extends JavaPlugin {
         return configManager;
     }
 
-    public static Database getDatabase(JavaPlugin plugin) {
+    public static Database getDatabase() {
          return database;
     }
 
